@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEXZASTORE ADMIN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#050505;color:#eaeaea;overflow-x:hidden;min-height:100vh}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#ff2a55;border-radius:4px}
+
+/* KOI */
+.koi-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.koi{position:absolute;width:70px;opacity:0.15;animation:swim 25s infinite linear}
+.koi-1{top:15%;animation-duration:22s}
+.koi-2{top:60%;animation-duration:30s;animation-delay:4s;filter:brightness(0.4)}
+.koi-3{top:40%;animation-duration:28s;animation-delay:8s;animation-name:swim-rev}
+.koi-4{top:80%;animation-duration:35s;animation-delay:12s;filter:brightness(0.4);animation-name:swim-rev}
+@keyframes swim{0%{transform:translateX(-100px)}100%{transform:translateX(110vw)}}
+@keyframes swim-rev{0%{transform:translateX(110vw) scaleX(-1)}100%{transform:translateX(-100px) scaleX(-1)}}
+
+/* NAVBAR */
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;
+        background:rgba(5,5,5,0.95);border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.nav-left{display:flex;align-items:center;gap:12px}
+.profile-img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.logo{font-weight:800;font-size:20px;color:#ff2a55;text-shadow:0 0 10px #ff2a55;letter-spacing:2px}
+.logout-btn{color:#ff2a55;font-weight:700;padding:10px 18px;border:1px solid #ff2a55;border-radius:8px;cursor:pointer;transition:0.2s}
+.logout-btn:hover{background:#ff2a55;color:white}
+
+/* MAIN */
+main{padding:30px 20px;max-width:1100px;margin:auto;position:relative;z-index:2}
+h1{color:#ff2a55;font-size:26px;letter-spacing:2px;margin-bottom:20px;text-align:center}
+h2{color:#2aff8a;font-size:16px;margin-bottom:14px;letter-spacing:1px;text-transform:uppercase}
+
+/* CARDS */
+.admin-card{background:linear-gradient(160deg,#0e0e0e,#080808);border:1px solid #1e1e1e;border-radius:16px;padding:22px;margin-bottom:18px;transition:0.3s}
+.admin-card:hover{border-color:#ff2a5555}
+label{display:block;color:#888;font-size:12px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px;background:#050505;border:1px solid #222;color:#eee;border-radius:8px;font-size:13px}
+input:focus,textarea:focus{outline:none;border-color:#ff2a55}
+button{padding:10px 20px;background:#ff2a55;border:none;color:white;font-weight:bold;border-radius:8px;cursor:pointer;margin-top:10px;transition:0.2s;letter-spacing:1px}
+button:hover{background:#ff4068;box-shadow:0 0 20px #ff2a5566}
+
+/* DASHBOARD PREVIEW */
+.dash-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.preview-card{background:#0a0a0a;border:1px solid #333;border-radius:12px;padding:14px;transition:0.2s}
+.preview-card:hover{border-color:#ff2a55}
+.preview-card h4{color:#ff2a55;font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.preview-card .price{color:#2aff8a;font-weight:800;font-size:18px;margin:6px 0}
+.stok-indikator{display:flex;align-items:center;gap:6px;font-size:11px;color:#888;margin-top:4px}
+.dot{width:10px;height:10px;border-radius:50%;animation:blink 1.5s infinite}
+.dot-green{background:#2aff8a;box-shadow:0 0 10px #2aff8a}
+.dot-red{background:#ff2a55;box-shadow:0 0 10px #ff2a55}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* PRODUK EDIT */
+.prod-item{border:1px solid #333;padding:14px;margin-bottom:10px;border-radius:10px;background:#0a0a0a}
+.prod-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:6px;margin-bottom:8px}
+.prod-row label{font-size:11px;color:#666;margin:0 0 2px}
+.stok-upload{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:#888;flex-wrap:wrap}
+.stok-upload input[type=file]{width:auto;padding:6px;font-size:11px}
+.btn-del{background:#444;padding:8px 10px;font-size:11px;margin:0}
+.btn-del:hover{background:#ff5555}
+
+/* PENDING */
+.pending-item{border:1px solid #333;padding:14px;margin-bottom:8px;border-radius:8px;font-size:13px;background:#0a0a0a}
+.pending-item a{color:#2aff8a}
+.pending-item button{margin-top:8px;background:#2aff8a;color:black;font-size:12px;padding:6px 12px}
+
+@media(max-width:600px){
+  .navbar{padding:14px 16px}
+  .logo{font-size:16px}
+  .prod-row{grid-template-columns:1fr 1fr}
+  main{padding:20px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- KOI -->
+<div class="koi-container">
+  <svg class="koi koi-1" viewBox="0 0 100 60"><path d="M10,30 Q30,10 50,30 Q70,50 90,30 Q70,20 50,30 Q30,40 10,30 Z" fill="#ff2a55"/></svg>
+  <svg class="koi koi-2" viewBox="0 0 100 60"><path d="M10,30 Q30,10 50,30 Q70,50 90,30 Q70,20 50,30 Q30,40 10,30 Z" fill="#000"/></svg>
+  <svg class="koi koi-3" viewBox="0 0 100 60"><path d="M10,30 Q30,10 50,30 Q70,50 90,30 Q70,20 50,30 Q30,40 10,30 Z" fill="#ff2a55"/></svg>
+  <svg class="koi koi-4" viewBox="0 0 100 60"><path d="M10,30 Q30,10 50,30 Q70,50 90,30 Q70,20 50,30 Q30,40 10,30 Z" fill="#000"/></svg>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img class="profile-img" id="profileImg" src="" alt="Profile">
+    <div class="logo">HEXZASTORE ADMIN</div>
+  </div>
+  <a href="/logout" class="logout-btn">LOGOUT</a>
+</nav>
+
+<main>
+  <h1>PANEL ADMIN</h1>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="admin-card">
+    <h2>📊 Dashboard Preview (Stok Live)</h2>
+    <div class="dash-preview" id="dashPreview"></div>
+  </section>
+
+  <!-- PENGATURAN TOKO -->
+  <section class="admin-card">
+    <h2>⚙️ Pengaturan Toko</h2>
+    <label>Nomor WA (62xxx)</label><input id="waInput">
+    <label>URL Gambar QRIS</label><input id="qrisInput">
+    <label>URL Foto Profil</label><input id="profileInput">
+    <label>Warna Spin Wheel (contoh: #ff2a55,#000000)</label><input id="colorInput">
+    <label>Batas Putar Spin Wheel per User</label><input type="number" id="spinLimitInput" min="1" value="1">
+    <label>Password Admin Baru (kosongkan jika tidak diubah)</label><input type="password" id="passInput">
+    <button onclick="saveStore()">SIMPAN PENGATURAN</button>
+  </section>
+
+  <!-- VIDEO TUTORIAL -->
+  <section class="admin-card">
+    <h2>🎥 Video Tutorial</h2>
+    <label>Video Log Cookie (HP)</label><input id="tutCookieHp" placeholder="https://youtube.com/watch?v=... atau https://.../video.mp4">
+    <label>Video Log Cookie (Laptop)</label><input id="tutCookieLaptop">
+    <label>Video Log In Ress</label><input id="tutRess">
+    <label>Video Cara Cepak</label><input id="tutCaraCepak">
+    <button onclick="saveStore()">SIMPAN VIDEO</button>
+  </section>
+
+  <!-- PRODUK -->
+  <section class="admin-card">
+    <h2>🛍️ Produk & Stok</h2>
+    <div id="productList"></div>
+    <button onclick="addProduct()" style="background:#2aff8a;color:black;">+ TAMBAH PRODUK BARU</button>
+    <button onclick="saveProducts()" style="margin-left:8px;">SIMPAN SEMUA PRODUK</button>
+  </section>
+
+  <!-- SPIN -->
+  <section class="admin-card">
+    <h2>🎡 Spin Wheel Items</h2>
+    <p style="color:#888;font-size:12px;">Pisahkan dengan koma</p>
+    <textarea id="spinInput" rows="3"></textarea>
+    <button onclick="saveSpin()">SIMPAN SPIN</button>
+  </section>
+
+  <!-- PENDING -->
+  <section class="admin-card">
+    <h2>📦 Pesanan Pending</h2>
+    <div id="pendingList">Memuat...</div>
+  </section>
+</main>
+
+<script>
+let cfg = {};
+
+async function loadAdmin() {
+  cfg = await (await fetch('/api/config')).json();
+  document.getElementById('waInput').value = cfg.wa_number || '';
+  document.getElementById('qrisInput').value = cfg.qris_image || '';
+  document.getElementById('profileInput').value = cfg.profile_url || '';
+  document.getElementById('colorInput').value = cfg.spin_wheel_color || '#ff2a55,#000000';
+  document.getElementById('spinLimitInput').value = cfg.spin_wheel_limit || 1;
+  document.getElementById('tutCookieHp').value = cfg.tutorial_cookie_hp || '';
+  document.getElementById('tutCookieLaptop').value = cfg.tutorial_cookie_laptop || '';
+  document.getElementById('tutRess').value = cfg.tutorial_ress || '';
+  document.getElementById('tutCaraCepak').value = cfg.cara_cepat || '';
+  document.getElementById('spinInput').value = (cfg.spin_wheel_items || []).join(', ');
+  if (cfg.profile_url) document.getElementById('profileImg').src = cfg.profile_url;
+  renderDashboardPreview();
+  renderProducts();
+  loadPending();
+}
+
+function renderDashboardPreview() {
+  document.getElementById('dashPreview').innerHTML = cfg.products.map(p => {
+    const hasStock = (p.stock || 0) >= p.min_order;
+    return `
+      <div class="preview-card">
+        <h4>${p.name}</h4>
+        <div class="price">Rp ${p.price.toLocaleString('id-ID')}</div>
+        <div class="stok-indikator">
+          <span class="dot ${hasStock ? 'dot-green' : 'dot-red'}"></span>
+          <span>${hasStock ? (p.stock||0) + ' stok' : 'HABIS'}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderProducts() {
+  document.getElementById('productList').innerHTML = cfg.products.map((p,i) => `
+    <div class="prod-item">
+      <div class="prod-row">
+        <div><label>Nama</label><input type="text" value="${p.name}" onchange="cfg.products[${i}].name=this.value"></div>
+        <div><label>Harga</label><input type="number" value="${p.price}" onchange="cfg.products[${i}].price=parseInt(this.value)||0"></div>
+        <div><label>Min Order</label><input type="number" value="${p.min_order}" onchange="cfg.products[${i}].min_order=parseInt(this.value)||1"></div>
+        <div><label>Deskripsi</label><input type="text" value="${p.desc||''}" onchange="cfg.products[${i}].desc=this.value"></div>
+        <div style="display:flex;align-items:end"><button class="btn-del" onclick="delProduct(${i})">HAPUS</button></div>
+      </div>
+      <div class="stok-upload">
+        <span>📁 Upload .txt stok:</span>
+        <input type="file" accept=".txt" onchange="uploadStok('${p.id}', this)">
+        <span style="color:#2aff8a;">Stok saat ini: <b>${p.stock||0}</b> baris</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function uploadStok(productId, input) {
+  const f = input.files[0];
+  if (!f) return;
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('product_id', productId);
+  const r = await (await fetch('/api/admin/upload-stok', {method:'POST', body:fd})).json();
+  if (r.ok) {
+    alert(`✓ Upload sukses. Total: ${r.count} baris.`);
+    await loadAdmin(); // Reload dashboard preview
+  } else alert('Gagal: ' + r.error);
+}
+
+function addProduct() {
+  const id = 'produk_' + Date.now();
+  cfg.products.push({ id, name: 'PRODUK BARU', desc: '', price: 10000, min_order: 1, stock_file: `stok/${id}.txt` });
+  renderProducts();
+}
+
+function delProduct(i) {
+  if (!confirm('Hapus produk?')) return;
+  cfg.products.splice(i, 1);
+  renderProducts();
+}
+
+async function saveStore() {
+  const data = {
+    wa_number: document.getElementById('waInput').value,
+    qris_image: document.getElementById('qrisInput').value,
+    profile_url: document.getElementById('profileInput').value,
+    spin_wheel_color: document.getElementById('colorInput').value,
+    spin_wheel_limit: parseInt(document.getElementById('spinLimitInput').value) || 1,
+    tutorial_cookie_hp: document.getElementById('tutCookieHp').value,
+    tutorial_cookie_laptop: document.getElementById('tutCookieLaptop').value,
+    tutorial_ress: document.getElementById('tutRess').value,
+    cara_cepat: document.getElementById('tutCaraCepak').value,
+  };
+  const pass = document.getElementById('passInput').value;
+  if (pass) data.admin_pass = pass;
+  const r = await (await fetch('/api/admin/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).json();
+  alert(r.ok ? 'Pengaturan tersimpan' : 'Gagal');
+}
+
+async function saveProducts() {
+  const r = await (await fetch('/api/admin/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({products:cfg.products})})).json();
+  alert(r.ok ? 'Produk tersimpan' : 'Gagal');
+}
+
+async function saveSpin() {
+  const spin = document.getElementById('spinInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const r = await (await fetch('/api/admin/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spin_wheel_items:spin})})).json();
+  alert(r.ok ? 'Spin tersimpan' : 'Gagal');
+}
+
+async function loadPending() {
+  const r = await (await fetch('/api/admin/pending')).json();
+  if (!r.ok) { document.getElementById('pendingList').innerHTML = 'Akses ditolak.'; return; }
+  if (!r.invoices.length) { document.getElementById('pendingList').innerHTML = 'Tidak ada pesanan pending.'; return; }
+  document.getElementById('pendingList').innerHTML = r.invoices.map(inv => `
+    <div class="pending-item">
+      <b>${inv.id}</b> — Rp ${inv.total.toLocaleString('id-ID')} — WA: ${inv.wa}<br>
+      ${inv.bukti ? `<a href="/uploads/${inv.bukti}" target="_blank">Lihat Bukti</a>` : '<span style="color:#ff5555;">Belum upload bukti</span>'}
+      <br><button onclick="verifyInvoice('${inv.id}')">VERIFIKASI & KIRIM</button>
+    </div>
+  `).join('');
+}
+
+async function verifyInvoice(id) {
+  if (!confirm('Verifikasi pembayaran?')) return;
+  const r = await (await fetch('/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({inv_id:id})})).json();
+  if (r.ok) { alert('Berhasil'); loadPending(); loadAdmin(); } else { alert('Gagal: ' + r.error); }
+}
+
+loadAdmin();
+</script>
+</body>
+</html>

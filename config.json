@@ -1,0 +1,25 @@
+{
+  "admin_user": "HEXZASTORE",
+  "admin_pass": "HEXZATOOLS",
+  "wa_number": "6281340314783",
+  "qris_image": "",
+  "video_dashboard": "",
+  "profile_url": "",
+  "spin_wheel_color": "#ff2a55,#000000",
+  "spin_wheel_limit": 1,
+  "tutorial_cookie_hp": "",
+  "tutorial_cookie_laptop": "",
+  "tutorial_ress": "",
+  "cara_cepat": "",
+  "products": [
+    {"id": "cookie_normal", "name": "COOKIE NORMAL", "desc": "Summary -1K", "price": 5000, "min_order": 3, "stock_file": "stok/cookie_normal.txt"},
+    {"id": "cookie_standar", "name": "COOKIE STANDAR", "desc": "Summary +1K", "price": 15000, "min_order": 2, "stock_file": "stok/cookie_standar.txt"},
+    {"id": "cookie_highest", "name": "COOKIE HIGHEST", "desc": "Summary +10K", "price": 50000, "min_order": 1, "stock_file": "stok/cookie_highest.txt"},
+    {"id": "ress_fresh", "name": "RESS FRESH", "desc": "", "price": 8000, "min_order": 100, "stock_file": "stok/ress_fresh.txt"},
+    {"id": "ress_old", "name": "RESS OLD", "desc": "", "price": 8000, "min_order": 100, "stock_file": "stok/ress_old.txt"},
+    {"id": "nebeng_proton", "name": "NEBENG PROTON", "desc": "", "price": 10000, "min_order": 1, "stock_file": "stok/nebeng_proton.txt"},
+    {"id": "nebeng_nord", "name": "NEBENG NORD", "desc": "", "price": 10000, "min_order": 1, "stock_file": "stok/nebeng_nord.txt"},
+    {"id": "nebeng_impluse", "name": "NEBENG IMPLUSE", "desc": "", "price": 10000, "min_order": 1, "stock_file": "stok/nebeng_impluse.txt"}
+  ],
+  "spin_wheel_items": ["ZONK", "DISKON 5%", "GRATIS 1 COOKIE", "ZONK", "DISKON 10%", "ZONK"]
+}
