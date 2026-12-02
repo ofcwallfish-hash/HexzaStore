@@ -6,9 +6,16 @@ import re
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template, session, redirect, url_for, send_from_directory
 from werkzeug.utils import secure_filename
+import sys
+import traceback
 
 app = Flask(__name__)
 app.secret_key = 'hexzastore_2026_super_secret'
+
+# --- PENANGKAP ERROR AGAR MUNCUL DI BROWSER ---
+@app.errorhandler(Exception)
+def handle_exception(e):
+    return f"<h1 style='color:red;'>ERROR APLIKASI:</h1><pre>{traceback.format_exc()}</pre>", 500
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(BASE, "config.json")
@@ -52,7 +59,8 @@ def take_stock(file_path, qty):
 
 # --- ROUTE PUBLIK ---
 @app.route("/")
-def index(): return render_template("index.html")
+def index(): 
+    return render_template("index.html")
 
 @app.route("/api/config")
 def api_config():
@@ -109,6 +117,7 @@ def upload_bukti(inv_id):
     if f: f.save(os.path.join(UPLOAD_DIR, f"bukti_{inv_id}_{secure_filename(f.filename)}"))
     return jsonify({"ok": True})
 
+# --- ROUTE ADMIN ---
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -120,7 +129,9 @@ def login():
     return render_template("login.html")
 
 @app.route("/logout")
-def logout(): session.pop("admin", None); return redirect(url_for("index"))
+def logout(): 
+    session.pop("admin", None)
+    return redirect(url_for("index"))
 
 @app.route("/admin")
 def admin():
@@ -138,4 +149,5 @@ def admin_save():
 
 # --- JALANKAN ---
 if __name__ == "__main__":
-    app.run(debug=False, port=int(os.environ.get("PORT", 5000)))
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
